@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TimeProof — QUICK · NO TYPING</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="main">
+    <section class="layout">
+      <section class="content">
+        <header class="topbar">
+          <h1>서버시각 · KST</h1>
+          <div id="status" class="chip">동기화 중…</div>
+        </header>
+
+        <section class="panel grid">
+          <div class="card">
+            <div class="label">KST(표준시 기준)</div>
+            <div id="kst" class="clock">—</div>
+          </div>
+          <div class="card">
+            <div class="label">서버 KST</div>
+            <div id="srv-kst" class="clock dim">URL 입력</div>
+            <div id="srv-note" class="hint">프록시 없으면 비활성</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="row">
+            <input id="host-input" placeholder="예: ticket.interpark.com">
+            <button id="host-btn">서버시각 시작</button>
+          </div>
+          <div id="host-status" class="note">대상 URL 미지정</div>
+        </section>
+
+        <section class="panel">
+          <h3>오픈 시각(입력 없이 선택)</h3>
+          <div class="toggles">
+            <button class="toggle on" id="day-today">오늘</button>
+            <button class="toggle" id="day-tomorrow">내일</button>
+          </div>
+
+          <div class="pickers">
+            <div class="picker">
+              <div class="picker-label">시</div>
+              <div class="grid hours" id="hours"></div>
+            </div>
+            <div class="picker">
+              <div class="picker-label">분</div>
+              <div class="grid minutes" id="minutes"></div>
+            </div>
+            <div class="picker">
+              <div class="picker-label">초</div>
+              <div class="chips" id="seconds"></div>
+            </div>
+          </div>
+
+          <div class="presets">
+            <button class="chip" data-act="nextTop">다음 정각</button>
+            <button class="chip" data-act="plus3m">+3분</button>
+            <button class="chip" data-act="plus1m">+1분</button>
+            <button class="chip" data-act="plus10s">+10초</button>
+          </div>
+
+          <div class="summary">
+            <div>선택된 시각(KST): <span id="summary">—</span></div>
+            <button id="reserve" class="reserve">원클릭 알림 예약</button>
+          </div>
+
+          <div class="note">알림 세트: T–3분 · –2분 · –1분 · –10초 · –3초 · –1초 · 정각</div>
+          <div id="countdown" class="count">—</div>
+        </section>
+      </section>
+
+      <aside class="rail">
+        <h3>임박 공지 · 바로가기</h3>
+        <ul class="links">
+          <li><a href="https://tickets.interpark.com/contents/notice" target="_blank" rel="noopener">인터파크 · 오픈예정</a></li>
+          <li><a href="https://ticket.yes24.com" target="_blank" rel="noopener">예스24 · 오픈/공지</a></li>
+          <li><a href="https://www.ticketlink.co.kr/help/notice" target="_blank" rel="noopener">티켓링크 · 티켓오픈</a></li>
+          <li><a href="https://ticket.melon.com" target="_blank" rel="noopener">멜론티켓 · 티켓오픈소식</a></li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
